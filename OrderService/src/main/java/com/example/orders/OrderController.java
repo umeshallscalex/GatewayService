@@ -1,6 +1,8 @@
 package com.example.orders;
 
 import jakarta.validation.Valid;
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -21,8 +23,11 @@ public class OrderController {
 
     private final OrderService orderService;
 
-    public OrderController(OrderService orderService) {
+    private final PaymentService paymentService;
+
+    public OrderController(OrderService orderService, @Qualifier("upiPaymentService")PaymentService paymentService) {
         this.orderService = orderService;
+        this.paymentService = paymentService;
     }
 
     @RequestMapping("/HelloWorld")
@@ -49,6 +54,7 @@ public class OrderController {
                 .path("/{id}")
                 .buildAndExpand(savedOrder.getId())
                 .toUri();
+        paymentService.processPayment(savedOrder, "credit_card");
         return ResponseEntity.created(location).body(savedOrder);
     }
 

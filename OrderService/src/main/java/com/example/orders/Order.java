@@ -25,6 +25,7 @@ public class Order {
     @DecimalMin(value = "0.0", inclusive = false)
     private BigDecimal unitPrice;
 
+
     protected Order() {
     }
 
@@ -61,4 +62,5 @@ public class Order {
     public void setUnitPrice(BigDecimal unitPrice) {
         this.unitPrice = unitPrice;
     }
+
 }
