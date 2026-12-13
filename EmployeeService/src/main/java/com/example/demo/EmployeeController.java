@@ -1,6 +1,8 @@
 package com.example.demo;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import jakarta.validation.Valid;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -37,5 +39,15 @@ public class EmployeeController {
     public List<Employee> deleteEmpDetails(@PathVariable int empId) {
         return empService.deleteEmpDetails(empId);
     }
+
+    @PostMapping("/{empId}/orders")
+    public ResponseEntity<OrderResponse> placeOrder(
+            @PathVariable int empId,
+            @Valid @RequestBody PlaceOrderRequest request) {
+        return employeeOrderService.placeOrder(empId, request);
+    }
+
+    @Autowired
+    private EmployeeOrderService employeeOrderService;
     
 }

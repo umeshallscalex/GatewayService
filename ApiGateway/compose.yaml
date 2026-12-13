@@ -19,6 +19,7 @@ services:
       DB_URL: jdbc:postgresql://employee-db:5432/postgres
       DB_USERNAME: postgres
       DB_PASSWORD: ${EMPLOYEE_DB_PASSWORD:-postgres}
+      ORDER_SERVICE_URL: http://order-service:8087
     ports:
       - "8086:8080"
 
