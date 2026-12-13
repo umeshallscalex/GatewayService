@@ -1,0 +1,53 @@
+services:
+  order-service:
+    build:
+      context: ../OrderService
+      dockerfile: Dockerfile
+    env_file:
+      - ../OrderService/.env
+    ports:
+      - "8087:8087"
+
+  employee-service:
+    build:
+      context: ../EmployeeService
+      dockerfile: Dockerfile
+    depends_on:
+      employee-db:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://employee-db:5432/postgres
+      DB_USERNAME: postgres
+      DB_PASSWORD: ${EMPLOYEE_DB_PASSWORD:-postgres}
+    ports:
+      - "8086:8080"
+
+  employee-db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${EMPLOYEE_DB_PASSWORD:-postgres}
+    volumes:
+      - employee-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api-gateway:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    depends_on:
+      - order-service
+      - employee-service
+    environment:
+      ORDER_SERVICE_URL: http://order-service:8087
+      EMPLOYEE_SERVICE_URL: http://employee-service:8080
+    ports:
+      - "8084:8084"
+
+volumes:
+  employee-db-data:
