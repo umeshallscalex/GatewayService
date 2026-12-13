@@ -20,6 +20,12 @@ f1612a1fa56b   order-service:latest   "java -jar app.jar"   15 seconds ago   Up 
 # View the logs
 docker logs -f f1612a1fa56b
 
+# Stop and remove all containers with
+ docker rm -vf $(docker ps -aq)
+
+# Remove all images with
+  docker rmi -f $(docker images -aq)
+
 .env file is ignored by git, so you can add your AWS credentials there or use an AWS profile or IAM role. Never bake credentials into the image.
 AWS_REGION=ap-southeast-2
 AWS_SNS_TOPIC_ARN=arn:aws:sns:ap-southeast-2:708553018382:MySNSTopic
