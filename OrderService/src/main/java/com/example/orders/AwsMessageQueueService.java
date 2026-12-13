@@ -80,7 +80,7 @@ public class AwsMessageQueueService {
                 .toList();
     }
 
-    private JsonNode parsePayload(String body) {
+    public JsonNode parsePayload(String body) {
         try {
             JsonNode parsedBody = objectMapper.readTree(body);
             if (parsedBody != null

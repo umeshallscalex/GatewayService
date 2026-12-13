@@ -1,0 +1,31 @@
+
+Build it from OrderService with
+docker build -t order-service .
+
+# Verify the image with
+docker images
+
+IMAGE                     ID             DISK USAGE   CONTENT SIZE   EXTRA
+order-service:latest      273468f7961b        588MB          177MB
+then run with
+
+docker run -d --name orderSrvice  -p 8087:8087 --env-file .env order-service:latest
+I couldn’t verify the image build because the Docker daemon isn’t running.
+
+# Verify the container is running with
+PS D:\WorkSpaces\GatewayService\OrderService> docker ps
+CONTAINER ID   IMAGE                  COMMAND               CREATED          STATUS          PORTS                                         NAMES
+f1612a1fa56b   order-service:latest   "java -jar app.jar"   15 seconds ago   Up 14 seconds   0.0.0.0:8087->8087/tcp, [::]:8087->8087/tcp   orderSrvice
+
+# View the logs
+docker logs -f f1612a1fa56b
+
+.env file is ignored by git, so you can add your AWS credentials there or use an AWS profile or IAM role. Never bake credentials into the image.
+AWS_REGION=ap-southeast-2
+AWS_SNS_TOPIC_ARN=arn:aws:sns:ap-southeast-2:708553018382:MySNSTopic
+AWS_SQS_QUEUE_URL=https://sqs.ap-southeast-2.amazonaws.com/708553018382/mytest
+AWS_SQS_LISTENER_ENABLED=true
+
+# Add credentials here if needed; alternatively use an AWS profile or IAM role.
+AWS_ACCESS_KEY_ID=<FRESH_ACCESS_KEY_ID>
+AWS_SECRET_ACCESS_KEY=<FRESH_SECRET_ACCESS_KEY>

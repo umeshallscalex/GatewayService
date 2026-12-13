@@ -6,6 +6,12 @@ Run with `mvn spring-boot:run`; the service listens on port 8087 by default.
 The API is available directly at `/orders` and `/orders/{id}`. The API Gateway
 exposes it under `/api/orders`.
 
+Build and run the Docker image from this directory with
+`docker build -t order-service .` and
+`docker run --rm -p 8087:8087 --env-file .env order-service`. Keep AWS
+credentials in the ignored `.env` file or use an AWS role/profile; never bake
+them into the image.
+
 Order JSON fields are `productName`, `quantity`, and `unitPrice`. The database
 uses an in-memory H2 instance by default; set `DATABASE_URL` to use another
 JDBC database and `SERVER_PORT` to change the listening port.
